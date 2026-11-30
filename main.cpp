@@ -118,11 +118,39 @@ class Polynomial {
 		
 		// Multiplication
 		Polynomial operator*(const Polynomial &other) {
-		}
+			int prodDegree = other.degree+degree;
+			int coeffs[prodDegree];
+			for (int i = 0; i<=prodDegree; ++i) { coeffs[i] = 0; } // Zero out the buffer
+
+			for (int multer = 0; multer<=other.degree; ++multer) {
+				int operand1 = other.expression[multer];
+				if (operand1 != 0) {
+					for (int mult = 0; mult<=degree; ++mult) {
+						int operand2 = expression[mult];
+						if (operand2 != 0) {
+							coeffs[multer+mult] = coeffs[multer+mult] + operand1*operand2;
+						}
+					}
+				}
+			}
+
+			return Polynomial(coeffs, prodDegree);
+		};
 		
 		// Evaluate for x.
-		Polynomial operator()(int input) {
-		}
+	        int operator()(int input) {
+			if (input == 0) {return expression[0];} // If the input is zero, we return the constant.
+			int answer = 0;
+			for (int i = 0; i<degree; ++i) {
+				int coeff = expression[i];
+				if (coeff != 0) {	
+					int powed = input;
+					for (int step = 0; step<i; ++step) { powed *= input; } // Evaluate exponential multiplication
+					answer = answer+powed*coeff;
+				}
+			}
+			return answer;
+		};
 		
 		// Print out polynomial in algebriac format.
 		void show() {
@@ -170,14 +198,17 @@ class Polynomial {
 
 int main()
 {
-	Polynomial test1(new int[3]{1, 0, 1}, 2);
-	Polynomial test2(1);
-	Polynomial res = test2+test1;
+	Polynomial test1(2);
+	Polynomial test2(2);
+	Polynomial res = test2*test1;
 	res.show();
 
-	for (int i = 0; i<=res.degree; i++) {
+	int r = res(1);
+	std::cout<<10<<std::endl;
+
+	/*for (int i = 0; i<=res.degree; i++) {
 		std::cout<< std::endl << i << " : " << res.expression[i];
-	}
+	}*/
 	return 0;
 }
 
