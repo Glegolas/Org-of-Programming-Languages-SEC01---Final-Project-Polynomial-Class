@@ -138,7 +138,7 @@ class Polynomial {
 		};
 		
 		// Evaluate for x.
-	        int operator()(int input) {
+	    int operator()(int input) {
 			if (input == 0) {return expression[0];} // If the input is zero, we return the constant.
 			int answer = 0;
 			for (int i = 0; i<degree; ++i) {
@@ -149,6 +149,8 @@ class Polynomial {
 					answer = answer+powed*coeff;
 				}
 			}
+                
+            answer+=expression[0]; // Add constant
 			return answer;
 		};
 		
@@ -198,17 +200,46 @@ class Polynomial {
 
 int main()
 {
+	// Initialization with ints
 	Polynomial test1(2);
 	Polynomial test2(2);
-	Polynomial res = test2*test1;
-	res.show();
+	
+	test1.show();
+	test2.show();
+	
+	// Custom coefficents 
+	Polynomial test3(new int[3]{3, 0, 6}, 2); 
+	
+	test3.show();
+	
+	// Addition
+	Polynomial sum = test2+test1;
+	sum.show();
+	
+	// Addition with custom coefficents
+	Polynomial customSum = test2+test3;
+	customSum.show();
+	
+	// Subtraction
+	Polynomial diff = test2-test1;
+	diff.show();
+	
+	// Subtraction with custom coefficents
+	Polynomial customDiff = test2-test3;
+	customDiff.show();
+	
+	// Multiplication
+	Polynomial prod = test2*test1;
+	prod.show();
+	
+	// Multiplication with custom coefficents
+	Polynomial customProd = test2*test3;
+	customProd.show();
 
-	int r = res(1);
-	std::cout<<10<<std::endl;
+	// Evaluation
+	std::cout<<sum(2)<<std::endl;
+	std::cout<<customSum(2)<<std::endl;
 
-	/*for (int i = 0; i<=res.degree; i++) {
-		std::cout<< std::endl << i << " : " << res.expression[i];
-	}*/
 	return 0;
 }
 
