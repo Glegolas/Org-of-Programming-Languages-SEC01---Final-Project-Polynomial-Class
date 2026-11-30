@@ -172,10 +172,12 @@ int main()
 {
 	Polynomial test1(new int[3]{1, 0, 1}, 2);
 	Polynomial test2(1);
-	Polynomial res = test2+test1+test2;
+	Polynomial res = test2+test1;
 	res.show();
 
 	for (int i = 0; i<=res.degree; i++) {
 		std::cout<< std::endl << i << " : " << res.expression[i];
-	} 
+	}
+	return 0;
 }
+
