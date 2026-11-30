@@ -37,11 +37,18 @@ class Polynomial {
 		};
 	
 		/* OPERATOR OVERLOADS */
+		// Assignment
+		Polynomial operator=(const Polynomial &other) {
+			return Polynomial(other); // Invoke a deepcopy and return it.
+		}
+
+		// Addition
 		Polynomial operator+(const Polynomial &other) {
-			
+			// If both polynomials have different degrees, we can operate on all coefficents between the two polynomials to the lowest degree,
+			// then we can assign the rest of the coefficents of the highest degree.
+
 			// Get max degree
-			if (other.degree > degree) {
-				// cout<<"FIRED 1";
+			if (other.degree > degree) { 
 				int coeffs[other.degree];
 				
 				for (int i = 0; i<=degree; ++i) {
@@ -79,8 +86,11 @@ class Polynomial {
 			
 		};
 		
+		// Subtraction
 		Polynomial operator-(const Polynomial &other) {
-			
+			// If both polynomials have different degrees, we can operate on all coefficents between the two polynomials to the lowest degree,
+			// then we can assign the rest of the coefficents of the highest degree.
+
 			// Get max degree
 			if (other.degree > degree) {
 				int coeffs[other.degree];
@@ -139,9 +149,10 @@ class Polynomial {
 			return Polynomial(coeffs, prodDegree);
 		};
 		
-		// Evaluate for x.
+		// Evaluation.
 	    int operator()(int input) {
 			if (input == 0) {return expression[0];} // If the input is zero, we return the constant.
+
 			int answer = 0;
 			for (int i = 0; i<degree; ++i) {
 				int coeff = expression[i];
@@ -158,11 +169,17 @@ class Polynomial {
 		
 		// Print out polynomial in algebriac format.
 		void show() {
-
 			int i = degree;
+			if (i == 0) { cout<<expression[0]<<'\n'; return; } // If the degree is zero, it is only the constant.
+
+			int isZero = 0;
 			while(i >= 0) {
 				int coeff = expression[i];
 				if (coeff != 0) {
+					isZero = 1; // Verifies that the polynomial isn't fully zero'd.
+
+					// For the two conditions that continue the loop, they check to see if the coefficent is any variant of 1. If it is, we simplify it's
+					// representation by excluding it in the stream.
 					if (i > 1) {
 						if (coeff == 1) {
 							cout << "x^" << i;
@@ -183,16 +200,19 @@ class Polynomial {
 						cout << coeff;
 						break;
 					}
-
-					for (i = i-1; i>=0; --i) {
-						coeff = expression[i];
-						if (coeff != 0) {
-							cout<< " + ";
-							break;
-						}
+				}
+				for (i = i-1; i>=0; --i) { // Find the nearest coefficent that isn't zero, add a plus sign into the stream, and jump to the index. 
+					coeff = expression[i];
+					if (coeff != 0) {
+						cout<< " + ";
+						break;
 					}
 				}
 			}
+
+			if (isZero == 0) {
+				cout<<"0";
+			} 
 				
 			
 			cout<<'\n';
@@ -206,41 +226,47 @@ int main()
 	Polynomial test1(2);
 	Polynomial test2(2);
 	
-	test1.show();
-	test2.show();
+	//test1.show();
+	//test2.show();
 	
 	// Custom coefficents 
 	Polynomial test3(new int[3]{3, 0, 6}, 2); 
 	
-	test3.show();
+	//test3.show();
 	
 	// Addition
 	Polynomial sum = test2+test1;
-	sum.show();
+	//sum.show();
 	
 	// Addition with custom coefficents
 	Polynomial customSum = test2+test3;
-	customSum.show();
+	//customSum.show();
 	
 	// Subtraction
 	Polynomial diff = test2-test1;
-	diff.show();
+	//diff.show();
 	
 	// Subtraction with custom coefficents
 	Polynomial customDiff = test2-test3;
-	customDiff.show();
+	//customDiff.show();
 	
 	// Multiplication
 	Polynomial prod = test2*test1;
-	prod.show();
+	//prod.show();
 	
 	// Multiplication with custom coefficents
 	Polynomial customProd = test2*test3;
+	//customProd.show();
+
+	// Assignment
+	Polynomial assigned = customProd;
+	assigned.show();
 	customProd.show();
+	
 
 	// Evaluation
-	cout<<sum(2)<<'\n';
-	cout<<customSum(2)<<endl;
+	//cout<<sum(2)<<'\n';
+	//cout<<customSum(2)<<endl;
 
 	return 0;
 }
