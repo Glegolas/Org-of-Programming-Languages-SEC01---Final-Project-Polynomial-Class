@@ -18,7 +18,8 @@ class Polynomial {
 		// Array Initialization Constructor
 		Polynomial(int coefArray[], int maxDegree) {
 			degree = maxDegree;
-			expression = coefArray;
+			expression = new int[maxDegree];
+			for (int i = 0; i<=maxDegree; ++i) { expression[i] = coefArray[i]; }
 		};
 	
 		// Deep Copy
@@ -38,30 +39,37 @@ class Polynomial {
 			
 			// Get max degree
 			if (other.degree > degree) {
+				// std::cout<<"FIRED 1";
 				int coeffs[other.degree];
 				
-				for (int i = 0; i<=degree; ++i) {
+				for (int i = 0; i<degree; ++i) {
 					coeffs[i] = expression[i] + other.expression[i];
 				}
 				
-				for (int i = degree; i<other.degree; ++i) {
+				for (int i = degree; i<=other.degree; ++i) {
 					coeffs[i] = other.expression[i];
 				}
 				
 				return Polynomial(coeffs, other.degree);
-			} else if (degree < other.degree) {
+			} else if (degree > other.degree) {
+				// std::cout<<"FIRED 2";
 				int coeffs[degree];
 				
-				for (int i = 0; i<=other.degree; ++i) {
+				for (int i = 0; i<other.degree; ++i) {
+
+					std::cout<<"\n Degree : "<<i<<" ("<<expression[i]<<") + "<<other.expression[i]<<" = "<<expression[i] + other.expression[i]<<"\n";
+					
 					coeffs[i] = expression[i] + other.expression[i];
 				}
 				
-				for (int i = other.degree; i<degree; ++i) {
+				for (int i = other.degree; i<=degree; ++i) {
+					std::cout<<"\n Degree : "<<i<<" ("<<expression[i]<<") + "<<other.expression[i]<<" = "<<expression[i] + other.expression[i]<<"\n";
 					coeffs[i] = expression[i];
 				}
 				
 				return Polynomial(coeffs, degree);
 			} else {
+				//std::cout<<"FIRED 3";
 				int coeffs[degree];
 				
 				for (int i = 0; i<=degree; ++i) {
@@ -79,23 +87,23 @@ class Polynomial {
 			if (other.degree > degree) {
 				int coeffs[other.degree];
 				
-				for (int i = 0; i<=degree; ++i) {
+				for (int i = 0; i<degree; ++i) {
 					coeffs[i] = expression[i] - other.expression[i];
 				}
 				
-				for (int i = degree; i<other.degree; ++i) {
+				for (int i = degree; i<=other.degree; ++i) {
 					coeffs[i] = other.expression[i];
 				}
 				
 				return Polynomial(coeffs, other.degree);
-			} else if (degree < other.degree) {
+			} else if (degree > other.degree) {
 				int coeffs[degree];
 				
-				for (int i = 0; i<=other.degree; ++i) {
+				for (int i = 0; i<other.degree; ++i) {
 					coeffs[i] = expression[i] - other.expression[i];
 				}
 				
-				for (int i = other.degree; i<degree; ++i) {
+				for (int i = other.degree; i<=degree; ++i) {
 					coeffs[i] = expression[i];
 				}
 				
@@ -122,20 +130,42 @@ class Polynomial {
 		
 		// Print out polynomial in algebriac format.
 		void show() {
-			for (int i = degree; i>=2; --i) {
-				std::cout<< expression[i] << "x^" << i;
-				if (degree != 2) {
-					std::cout<< " + ";
+
+			int i = degree;
+			while(i >= 0) {
+				int coeff = expression[i];
+				if (coeff != 0) {
+					if (i > 1) {
+						if (coeff == 1) {
+							std::cout << "x^" << i;
+						} else if (coeff == -1) {
+							std::cout << "-x^" << i;
+						} else {
+							std::cout << coeff << "x^" << i;
+						}
+					} else if (i == 1) {
+						if (coeff == 1) {
+							std::cout << "x";
+						} else if (coeff == -1) {
+							std::cout << "-x";
+						} else {
+							std::cout << coeff << "x";
+						}
+					} else if (i == 0) {
+						std::cout << coeff;
+						break;
+					}
+
+					for (i = i-1; i>=0; --i) {
+						coeff = expression[i];
+						if (coeff != 0) {
+							std::cout<< " + ";
+							break;
+						}
+					}
 				}
 			}
-			
-			if (degree > 0 && expression[1] != 0) {
-				std::cout<< " + " << expression[1] << "x";
-			}
-			
-			if (expression[0] != 0) {
-				std::cout << " + " << expression[0];
-			}
+				
 			
 			std::cout<<std::endl;
 		};
@@ -144,11 +174,14 @@ class Polynomial {
 
 int main()
 {
-	Polynomial test1(2);
-	Polynomial test2(2);
-	
-	// Polynomial res = test1+test2;
-	test1.show();
+	Polynomial test1(3);
+	Polynomial test2(1);
+	Polynomial res = test1+test2;
+	res.show();
+
+	for (int i = 0; i<=res.degree; i++) {
+		std::cout<< std::endl << i << " : " << res.expression[i];
+	} 
     
     return 0;
 }
