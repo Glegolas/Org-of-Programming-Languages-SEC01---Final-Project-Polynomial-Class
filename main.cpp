@@ -42,11 +42,11 @@ class Polynomial {
 				// std::cout<<"FIRED 1";
 				int coeffs[other.degree];
 				
-				for (int i = 0; i<degree; ++i) {
+				for (int i = 0; i<=degree; ++i) {
 					coeffs[i] = expression[i] + other.expression[i];
 				}
 				
-				for (int i = degree; i<=other.degree; ++i) {
+				for (int i = degree+1; i<=other.degree; ++i) {
 					coeffs[i] = other.expression[i];
 				}
 				
@@ -55,15 +55,11 @@ class Polynomial {
 				// std::cout<<"FIRED 2";
 				int coeffs[degree];
 				
-				for (int i = 0; i<other.degree; ++i) {
-
-					std::cout<<"\n Degree : "<<i<<" ("<<expression[i]<<") + "<<other.expression[i]<<" = "<<expression[i] + other.expression[i]<<"\n";
-					
+				for (int i = 0; i<=other.degree; ++i) {
 					coeffs[i] = expression[i] + other.expression[i];
 				}
 				
-				for (int i = other.degree; i<=degree; ++i) {
-					std::cout<<"\n Degree : "<<i<<" ("<<expression[i]<<") + "<<other.expression[i]<<" = "<<expression[i] + other.expression[i]<<"\n";
+				for (int i = other.degree+1; i<=degree; ++i) {
 					coeffs[i] = expression[i];
 				}
 				
@@ -87,11 +83,11 @@ class Polynomial {
 			if (other.degree > degree) {
 				int coeffs[other.degree];
 				
-				for (int i = 0; i<degree; ++i) {
+				for (int i = 0; i<=degree; ++i) {
 					coeffs[i] = expression[i] - other.expression[i];
 				}
 				
-				for (int i = degree; i<=other.degree; ++i) {
+				for (int i = degree+1; i<=other.degree; ++i) {
 					coeffs[i] = other.expression[i];
 				}
 				
@@ -99,11 +95,11 @@ class Polynomial {
 			} else if (degree > other.degree) {
 				int coeffs[degree];
 				
-				for (int i = 0; i<other.degree; ++i) {
+				for (int i = 0; i<=other.degree; ++i) {
 					coeffs[i] = expression[i] - other.expression[i];
 				}
 				
-				for (int i = other.degree; i<=degree; ++i) {
+				for (int i = other.degree+1; i<=degree; ++i) {
 					coeffs[i] = expression[i];
 				}
 				
@@ -174,14 +170,12 @@ class Polynomial {
 
 int main()
 {
-	Polynomial test1(3);
+	Polynomial test1(new int[3]{1, 0, 1}, 2);
 	Polynomial test2(1);
-	Polynomial res = test1+test2;
+	Polynomial res = test2+test1+test2;
 	res.show();
 
 	for (int i = 0; i<=res.degree; i++) {
 		std::cout<< std::endl << i << " : " << res.expression[i];
 	} 
-    
-    return 0;
 }
