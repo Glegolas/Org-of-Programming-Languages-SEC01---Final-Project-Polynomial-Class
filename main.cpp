@@ -13,21 +13,21 @@ class Polynomial {
 		// Parameterized Degree Constructor
 		Polynomial(int maxDegree) {
 			degree = maxDegree;
-			expression = new int[maxDegree];
+			expression = new int[maxDegree+1];
 			for (int i = 0; i<=maxDegree; ++i) { expression[i] = 2; }
 		};
 	
 		// Array Initialization Constructor
 		Polynomial(int coefArray[], int maxDegree) {
 			degree = maxDegree;
-			expression = new int[maxDegree];
+			expression = new int[maxDegree+1];
 			for (int i = 0; i<=maxDegree; ++i) { expression[i] = coefArray[i]; }
 		};
 	
 		// Deep Copy
 		Polynomial(const Polynomial &other) {
 			degree = other.degree;
-			expression = new int[degree];
+			expression = new int[degree+1];
 			for (int i = 0; i<=degree; ++i) { expression[i] = other.expression[i]; }
 		};
 		
@@ -39,7 +39,12 @@ class Polynomial {
 		/* OPERATOR OVERLOADS */
 		// Assignment
 		Polynomial operator=(const Polynomial &other) {
-			return Polynomial(other); // Invoke a deepcopy and return it.
+			if (&other == this) { return *this; }
+			delete[] expression;
+			degree = other.degree;
+			expression = new int[other.degree + 1];
+			for (int i = 0; i <= degree; ++i) { expression[i] = other.expression[i]; }
+			return *this;
 		}
 
 		// Addition
@@ -49,7 +54,7 @@ class Polynomial {
 
 			// Get max degree
 			if (other.degree > degree) { 
-				int coeffs[other.degree];
+				int coeffs[other.degree+1];
 				
 				for (int i = 0; i<=degree; ++i) {
 					coeffs[i] = expression[i] + other.expression[i];
@@ -62,7 +67,7 @@ class Polynomial {
 				return Polynomial(coeffs, other.degree);
 			} else if (degree > other.degree) {
 				// cout<<"FIRED 2";
-				int coeffs[degree];
+				int coeffs[degree+1];
 				
 				for (int i = 0; i<=other.degree; ++i) {
 					coeffs[i] = expression[i] + other.expression[i];
@@ -75,7 +80,7 @@ class Polynomial {
 				return Polynomial(coeffs, degree);
 			} else {
 				//cout<<"FIRED 3";
-				int coeffs[degree];
+				int coeffs[degree+1];
 				
 				for (int i = 0; i<=degree; ++i) {
 					coeffs[i] = expression[i] + other.expression[i];
@@ -93,7 +98,7 @@ class Polynomial {
 
 			// Get max degree
 			if (other.degree > degree) {
-				int coeffs[other.degree];
+				int coeffs[other.degree+1];
 				
 				for (int i = 0; i<=degree; ++i) {
 					coeffs[i] = expression[i] - other.expression[i];
@@ -105,7 +110,7 @@ class Polynomial {
 				
 				return Polynomial(coeffs, other.degree);
 			} else if (degree > other.degree) {
-				int coeffs[degree];
+				int coeffs[degree+1];
 				
 				for (int i = 0; i<=other.degree; ++i) {
 					coeffs[i] = expression[i] - other.expression[i];
@@ -117,7 +122,7 @@ class Polynomial {
 				
 				return Polynomial(coeffs, degree);
 			} else {
-				int coeffs[degree];
+				int coeffs[degree+1];
 				
 				for (int i = 0; i<=degree; ++i) {
 					coeffs[i] = expression[i] - other.expression[i];
@@ -131,7 +136,7 @@ class Polynomial {
 		// Multiplication
 		Polynomial operator*(const Polynomial &other) {
 			int prodDegree = other.degree+degree;
-			int coeffs[prodDegree];
+			int coeffs[prodDegree+1];
 			for (int i = 0; i<=prodDegree; ++i) { coeffs[i] = 0; } // Zero out the buffer
 
 			for (int multer = 0; multer<=other.degree; ++multer) {
@@ -151,19 +156,12 @@ class Polynomial {
 		
 		// Evaluation.
 	    int operator()(int input) {
-			if (input == 0) {return expression[0];} // If the input is zero, we return the constant.
-
-			int answer = 0;
-			for (int i = 0; i<degree; ++i) {
-				int coeff = expression[i];
-				if (coeff != 0) {	
-					int powed = input;
-					for (int step = 0; step<i; ++step) { powed *= input; } // Evaluate exponential multiplication
-					answer = answer+powed*coeff;
-				}
+			int answer = expression[0];
+			int powed = 1;
+			for (int i = 1; i <= degree; ++i) {
+				powed *= input;
+				answer += expression[i] * powed;
 			}
-                
-            answer+=expression[0]; // Add constant
 			return answer;
 		};
 		
@@ -183,16 +181,12 @@ class Polynomial {
 					if (i > 1) {
 						if (coeff == 1) {
 							cout << "x^" << i;
-						} else if (coeff == -1) {
-							cout << "-x^" << i;
 						} else {
 							cout << coeff << "x^" << i;
 						}
 					} else if (i == 1) {
 						if (coeff == 1) {
 							cout << "x";
-						} else if (coeff == -1) {
-							cout << "-x";
 						} else {
 							cout << coeff << "x";
 						}
@@ -203,8 +197,11 @@ class Polynomial {
 				}
 				for (i = i-1; i>=0; --i) { // Find the nearest coefficent that isn't zero, add a plus sign into the stream, and jump to the index. 
 					coeff = expression[i];
-					if (coeff != 0) {
+					if (coeff > 0) {
 						cout<< " + ";
+						break;
+					} else if (coeff < 0) {
+						cout<< " - ";
 						break;
 					}
 				}
@@ -223,14 +220,17 @@ class Polynomial {
 int main()
 {
 	// Initialization with ints
+	Polynomial test0(0);
 	Polynomial test1(2);
 	Polynomial test2(2);
+	Polynomial test5(1);
 	
 	//test1.show();
 	//test2.show();
 	
-	// Custom coefficents 
-	Polynomial test3(new int[3]{3, 0, 6}, 2); 
+	// Custom coefficents
+	int coeffs[3] = {3, 0, 6}; 
+	Polynomial test3(coeffs, 2); 
 	
 	//test3.show();
 	
@@ -262,7 +262,11 @@ int main()
 	Polynomial assigned = customProd;
 	assigned.show();
 	customProd.show();
-	
+	test0.show();
+	test5.show();
+	(test0 + test5).show();
+	(test0 - test5).show();
+	(test0 * test5 * test5).show();	
 
 	// Evaluation
 	//cout<<sum(2)<<'\n';
