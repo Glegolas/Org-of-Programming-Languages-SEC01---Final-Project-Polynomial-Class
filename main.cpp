@@ -105,7 +105,7 @@ class Polynomial {
 				}
 				
 				for (int i = degree+1; i<=other.degree; ++i) {
-					coeffs[i] = other.expression[i];
+					coeffs[i] = -other.expression[i];
 				}
 				
 				return Polynomial(coeffs, other.degree);
@@ -176,17 +176,27 @@ class Polynomial {
 				if (coeff != 0) {
 					isZero = 1; // Verifies that the polynomial isn't fully zero'd.
 
+					if (coeff < 0 && i != degree) { 
+						// Set every negative co-efficent to its absolute value if it isnt the coefficent of the highest degree.
+						// This is to support the following syntax: "-4x + -4x -> -4x - 4x"
+						coeff *= -1;
+					}
+
 					// For the two conditions that continue the loop, they check to see if the coefficent is any variant of 1. If it is, we simplify it's
 					// representation by excluding it in the stream.
 					if (i > 1) {
 						if (coeff == 1) {
 							cout << "x^" << i;
+						} else if (coeff == -1) {
+							cout << "-x^" << i;
 						} else {
 							cout << coeff << "x^" << i;
 						}
 					} else if (i == 1) {
 						if (coeff == 1) {
 							cout << "x";
+						} else if (coeff == -1) {
+							cout << "-x";
 						} else {
 							cout << coeff << "x";
 						}
@@ -211,66 +221,95 @@ class Polynomial {
 				cout<<"0";
 			} 
 				
-			
-			cout<<'\n';
 		};
 		
 };
 
 int main()
 {
-	// Initialization with ints
+	// Initialization
 	Polynomial test0(0);
+	cout<< "Initialization (only constant): \n";
+	test0.show();
+	cout<<'\n';
+
+	cout<< "Initialization (2nd degree): \n";
 	Polynomial test1(2);
 	Polynomial test2(2);
+	test2.show();
+	cout<<'\n';
+	cout<<'\n';
+
+	cout<< "Initialization (1st degree): \n";
 	Polynomial test5(1);
-	
-	//test1.show();
-	//test2.show();
+	test5.show();
+	cout<<'\n';
+	cout<<'\n';
+
+	cout<< "Initialization (deepcopy): \n";
+	Polynomial deepcopy(test5);
+	deepcopy.show();
+	cout<<'\n';
+	cout<<'\n';
 	
 	// Custom coefficents
-	int coeffs[3] = {3, 0, 6}; 
-	Polynomial test3(coeffs, 2); 
-	
-	//test3.show();
+	int coeffs[4] = {3, 0, 6, 1}; 
+
+	cout<< "Initialization (3rd degree and custom coefficents): \n";
+	Polynomial test3(coeffs, 3); 
+	test3.show();
+	cout<<'\n';
+	cout<<'\n';
 	
 	// Addition
+	cout << "Addition: \n";
 	Polynomial sum = test2+test1;
-	//sum.show();
+	test2.show();
+	cout << " + ";
+	test1.show();
+	cout << " = ";
+	sum.show();
+	cout<<'\n';
+	cout<<'\n';
 	
 	// Addition with custom coefficents
 	Polynomial customSum = test2+test3;
-	//customSum.show();
 	
 	// Subtraction
-	Polynomial diff = test2-test1;
-	//diff.show();
+	cout << "Subtraction: \n";
+	Polynomial diff = test2-test3;
+	test2.show();
+	cout << " - ";
+	test3.show();
+	cout << " = ";
+	diff.show();
+	cout<<'\n';
+	cout<<'\n';
 	
 	// Subtraction with custom coefficents
 	Polynomial customDiff = test2-test3;
-	//customDiff.show();
 	
 	// Multiplication
-	Polynomial prod = test2*test1;
-	//prod.show();
-	
-	// Multiplication with custom coefficents
+	cout << "Multiplication: \n";
 	Polynomial customProd = test2*test3;
-	//customProd.show();
+	cout << "(";
+	test2.show();
+	cout << ")";
+	cout << " * ";
+	cout << "(";
+	test3.show();
+	cout << ")";
+	cout << " = ";
+	customProd.show();
+	cout<<"\n";
+	cout<<'\n';
 
 	// Assignment
+	cout << "Assigning variable to product. ";
 	Polynomial assigned = customProd;
 	assigned.show();
-	customProd.show();
-	test0.show();
-	test5.show();
-	(test0 + test5).show();
-	(test0 - test5).show();
-	(test0 * test5 * test5).show();	
-
-	// Evaluation
-	//cout<<sum(2)<<'\n';
-	//cout<<customSum(2)<<endl;
+	cout<<'\n';
+	cout<<'\n';
 
 	return 0;
 }
