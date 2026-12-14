@@ -38,7 +38,7 @@ class Polynomial {
 	
 		/* OPERATOR OVERLOADS */
 		// Assignment
-		Polynomial operator=(const Polynomial &other) {
+		Polynomial& operator=(const Polynomial &other) {
 			if (&other == this) { return *this; }
 			delete[] expression;
 			degree = other.degree;
